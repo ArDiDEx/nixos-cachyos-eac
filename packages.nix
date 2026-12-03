@@ -10,7 +10,10 @@ let
       inherit pname installPhase;
       inherit (source) version;
       src = pkgs.fetchurl {
-        url = "https://build.cachyos.org/repo/x86_64/cachyos/${source.filename}";
+        urls = [
+          "https://build.cachyos.org/repo/x86_64/cachyos/${source.filename}"
+          "https://archive.cachyos.org/archive/cachyos/${source.filename}"
+        ];
         inherit (source) sha256;
       };
       nativeBuildInputs = [ pkgs.zstd ] ++ tools;
