@@ -18,7 +18,7 @@ Import this directory in your existing NixOS configuration. For a flake, include
 }
 ```
 
-The default NVIDIA variant is `open` for Turing and newer. Use `580xx` for supported older GPUs. The module uses the graphics configuration you already have, including PRIME where configured. The pinned releases require userspace `620.73.04` for `open` or `580.196.07` for `580xx`. NixOS 26.11 provides both versions as of the package pins in this repository. If your Nixpkgs revision differs, set `boot.cachyosEac.nvidia.package` to a matching NixOS driver. Enable unfree packages for NVIDIA in your host configuration.
+The default NVIDIA variant is `open` for Turing and newer. Use `580xx` for supported older GPUs. The module uses the graphics configuration you already have, including PRIME where configured. The pinned releases require userspace `620.85.02` for `open` or `580.196.07` for `580xx`. The open variant defaults to a pinned NVIDIA release when your Nixpkgs production driver differs. If your Nixpkgs 580xx driver differs, set `boot.cachyosEac.nvidia.package` to a matching NixOS driver. Enable unfree packages for NVIDIA in your host configuration.
 
 The EAC system uses only modules supplied with the pinned kernel and the selected signed NVIDIA package. A host that needs another out-of-tree module for its root filesystem or storage needs an additional compatible, trusted prebuilt module before using this boot path.
 

@@ -7,6 +7,17 @@ let
   };
   open = cfg.nvidia.variant == "open";
   signedModules = if open then packages.nvidiaOpen else packages.nvidia580;
+  nvidiaPackages = pkgs.linuxPackages.nvidiaPackages;
+  defaultNvidiaPackage =
+    if !open then nvidiaPackages.legacy_580
+    else if nvidiaPackages.production.version == signedModules.version then nvidiaPackages.production
+    else nvidiaPackages.mkDriver {
+      version = "620.85.02";
+      sha256_64bit = "7e4d8a1e690ca3d4b9bd5650d19450b864ef970eb4d0a8b3a74dfcb84395e534";
+      openSha256 = "sha256-pMAfJikevW482raBJdRBfqMwP9tJemA2znTVJRumPCo=";
+      settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
+      persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
+    };
   hostLsms = config.security.lsm;
 
   eacConfig = (extendModules {
@@ -107,9 +118,8 @@ in
     };
     nvidia.package = lib.mkOption {
       type = lib.types.package;
-      default = if open then pkgs.linuxPackages.nvidiaPackages.production
-        else pkgs.linuxPackages.nvidiaPackages.legacy_580;
-      defaultText = lib.literalExpression "pkgs.linuxPackages.nvidiaPackages.production or legacy_580, depending on the selected variant";
+      default = defaultNvidiaPackage;
+      defaultText = lib.literalMD "A matching production driver or the pinned NVIDIA release for `open`, and `nvidiaPackages.legacy_580` for `580xx`.";
       description = "NixOS NVIDIA package providing the exact matching userspace driver.";
     };
     internal = lib.mkOption {

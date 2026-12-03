@@ -1,18 +1,18 @@
 {
   "kernel": {
-    "filename": "linux-cachyos-eac-7.3.5-2-x86_64.pkg.tar.zst",
-    "sha256": "8b93e82525ec6e6757d6b1d8fb22c61b4709fbb6239aea99117e9df992078bf9",
-    "version": "7.3.5",
-    "modDirVersion": "7.3.5-2-cachyos-eac"
+    "filename": "linux-cachyos-eac-7.3.7-2-x86_64.pkg.tar.zst",
+    "sha256": "174b526188eca1b633d09c625685c72e94bb8a7404959092005246c8ad82513f",
+    "version": "7.3.7",
+    "modDirVersion": "7.3.7-2-cachyos-eac"
   },
   "nvidiaOpen": {
-    "filename": "linux-cachyos-eac-nvidia-open-7.3.5-2-x86_64.pkg.tar.zst",
-    "sha256": "1e253cdfbd848d04c52e69bbf2079f364088ea8179bf716dc54ffe3ce9d365be",
-    "version": "620.73.04"
+    "filename": "linux-cachyos-eac-nvidia-open-7.3.7-2-x86_64.pkg.tar.zst",
+    "sha256": "2b958f0431faba016faedfb88892cbef396c6cc611804ffbb3799171733adc5b",
+    "version": "620.85.02"
   },
   "nvidia580": {
-    "filename": "linux-cachyos-eac-nvidia-580xx-7.3.5-2-x86_64.pkg.tar.zst",
-    "sha256": "7fdebb971790b9727af8fb5609ffaaed21f7ffa012359b64b149609afb1d7624",
+    "filename": "linux-cachyos-eac-nvidia-580xx-7.3.7-2-x86_64.pkg.tar.zst",
+    "sha256": "807259d0b227acfc743b8a3689973769af6b4b3101bdbe0c1f7a108eaadb2824",
     "version": "580.196.07"
   },
   "bootloader": {
