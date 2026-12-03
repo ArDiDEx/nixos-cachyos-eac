@@ -38,10 +38,24 @@ let
   nvidia = pname: source: package pname source [ pkgs.kmod ] ''
     runHook preInstall
     modules="usr/lib/modules/${modDirVersion}/extramodules"
-    for module in "$modules"/*.ko.zst; do
-      test -n "$(modinfo -F signer "$module")"
+    shopt -s nullglob
+    drivers=("$modules"/*.ko.zst)
+    if [ "''${#drivers[@]}" -eq 0 ]; then
+      echo "No NVIDIA modules found in $modules" >&2
+      exit 1
+    fi
+    for module in "''${drivers[@]}"; do
+      # Nixpkgs kmod can lack support for decoding the signature signer.
+      signature="$(zstd -dc -- "$module" | tail -c 28)"
+      if [ "$signature" != '~Module signature appended~' ]; then
+        echo "Missing kernel module signature trailer: $module" >&2
+        exit 1
+      fi
       vermagic="$(modinfo -F vermagic "$module")"
-      test "''${vermagic%% *}" = "${modDirVersion}"
+      if [ "''${vermagic%% *}" != "${modDirVersion}" ]; then
+        echo "Unexpected vermagic for $module: $vermagic (expected ${modDirVersion})" >&2
+        exit 1
+      fi
     done
     mkdir -p "$out/lib/modules/${modDirVersion}"
     cp -a "$modules" "$out/lib/modules/${modDirVersion}/"
