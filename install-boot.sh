@@ -81,7 +81,12 @@ else
     exit 1
   fi
   bootctl --esp-path="$esp" set-oneshot "$entry"
+  if ! bootctl --esp-path="$esp" set-timeout-oneshot 1; then
+    bootctl --esp-path="$esp" set-oneshot "" || true
+    exit 1
+  fi
   if ! efibootmgr --bootnext "$number"; then
+    bootctl --esp-path="$esp" set-timeout-oneshot "" || true
     bootctl --esp-path="$esp" set-oneshot "" || true
     exit 1
   fi

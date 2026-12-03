@@ -35,7 +35,7 @@ The installer build includes the second system, its initrd, and the EFI signatur
 
 1. Confirm that your normal NixOS boot works with Secure Boot enabled and keep a recovery entry available. Use the existing firmware or Secure Boot management workflow to add only the CachyOS EAC CA to the firmware `db`, retaining your current keys. The DER certificate is at `result-eac-ca/share/cachyos-eac/cachyos-eac-ca.der`. See the [CachyOS Secure Boot instructions](https://wiki.cachyos.org/configuration/easy_anti_cheat/#if-you-already-use-secure-boot).
 2. Mount the ESP at the path configured in `boot.loader.efi.efiSysMountPoint`. Run `sudo ./result-eac/bin/cachyos-eac-boot install`. This copies the signed files and your generated initrd, writes a boot entry for this system, and registers the separate loader without adding it to the firmware boot order.
-3. Run `sudo ./result-eac/bin/cachyos-eac-boot next`, then reboot. This sets systemd-boot's one-shot entry and the firmware's `BootNext`. A later reboot returns to the normal boot order. Install and select the new result again when you update the EAC system.
+3. Run `sudo ./result-eac/bin/cachyos-eac-boot next`, then reboot. This selects the EAC entry with a one-second systemd-boot menu timeout for that boot and sets the firmware's `BootNext`. A later reboot returns to the normal boot order. Install and select the new result again when you update the EAC system.
 
 After booting, verify the expected kernel with `uname -r` and inspect Secure Boot and TPM measurements with `bootctl status` and `tpm2_eventlog`. The active LSMs in `/sys/kernel/security/lsm` should include `bpf`, `/sys/kernel/security/lockdown` should show integrity mode, and `sysctl kernel.kexec_load_disabled` should return `1`. Check that your IOMMU is enabled and operating without passthrough. For NVIDIA, run `nvidia-smi`. Then follow [Epic's Fortnite beta instructions](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) to install and try the game.
 
@@ -46,3 +46,7 @@ Installed EAC entries retain their closures through GC roots in `/nix/var/nix/gc
 ## Refresh pins
 
 Run `node update.mjs` with Node.js 22.15 or newer and GNU tar. It takes the package pins from one official repository snapshot, checks both NVIDIA dependencies, verifies the downloaded kernel archive's checksum, and extracts the embedded kernel configuration. Review the pin changes, especially any certificate change, and rebuild before installing a new boot entry. Package updates can also require a matching Nixpkgs NVIDIA driver update.
+
+## Credits
+
+Thanks to n3oney for the openSUSE-based NixOS EAC module. This project adapts its approach to building a second NixOS system, booting it through a separate signed loader, and integrating Epic's systemd service. [Original implementation in nixus](https://tangled.org/neoney.tngl.sh/nixus/commit/c85eab56f7a2964b3af6c7aa30f0455bbd828bbb)
